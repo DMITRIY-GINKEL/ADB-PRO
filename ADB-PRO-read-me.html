@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADB-PRO README</title>
+    <!-- Font Awesome (иконки и стили) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - Comfortaa -->
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+     
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ - НЕЖНО-ГОЛУБАЯ НЕОНОВАЯ ТЕМА С COMFORTAA ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comfortaa', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background: #0a0e1a;
+            color: #d4eaff;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .markdown-body {
+            max-width: 1200px;
+            width: 100%;
+            background: #0c1126;
+            border-radius: 40px;
+            padding: 3rem 3.2rem;
+            box-shadow: 0 35px 70px -15px #000, 0 0 0 1px #2a6b8a inset;
+            border: 1px solid #2a8ab0;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .markdown-body {
+                padding: 1.5rem 1.2rem;
+                border-radius: 24px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h1 span {
+                font-size: 1.8rem !important;
+                padding: 0.3rem 1.5rem !important;
+            }
+            h1 span span {
+                font-size: 1.8rem !important;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .badge-container {
+                gap: 8px 10px;
+            }
+            .badge {
+                padding: 0.4rem 1rem;
+                font-size: 0.85rem;
+            }
+            li {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .li-icon {
+                width: auto;
+                text-align: left;
+            }
+            .ml-content {
+                margin-left: 0;
+            }
+            pre {
+                font-size: 0.8rem;
+                padding: 1rem;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+            .btn-glass {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+                margin: 0.3rem;
+            }
+            .support-box {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+            .support-box a {
+                margin-left: 0 !important;
+                margin-top: 10px;
+                display: inline-block;
+            }
+            .component-card {
+                padding: 1rem !important;
+            }
+        }
+
+        h1, h2, h3 {
+            border-bottom: 1px solid #2a6b8a;
+            padding-bottom: 0.5rem;
+            font-weight: 500;
+            margin-top: 2.8rem;
+            margin-bottom: 2rem;
+            color: #e0f0ff;
+            letter-spacing: -0.01em;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            border-bottom: none;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            border-bottom: 3px solid #3bc0f0;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        h2 i, h3 i {
+            color: #5ad8ff;
+            margin-right: 14px;
+            filter: drop-shadow(0 0 8px #1aa0d0);
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px 18px;
+            margin: 2.5rem 0 2.2rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            background: #14243a;
+            padding: 0.55rem 1.8rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            border: 1px solid #3a9ec0;
+            color: #d4eaff;
+            box-shadow: 0 8px 16px #00000055, 0 0 0 1px #3a9ec0 inset;
+        }
+
+        .badge i {
+            margin-right: 10px;
+            color: #5ad8ff;
+        }
+
+        .btn-glass {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(20, 55, 70, 0.8);
+            border: 1.8px solid #3bc0f0;
+            border-radius: 60px;
+            padding: 0.75rem 2.2rem;
+            font-weight: 600;
+            color: #d4eaff;
+            text-decoration: none;
+            transition: 0.2s;
+            box-shadow: 0 10px 25px #1a8ab033;
+            margin: 0.6rem 0.6rem;
+        }
+
+        .btn-glass:hover {
+            background: #1a4a60;
+            border-color: #7ad8ff;
+            color: white;
+            box-shadow: 0 0 35px #3bc0f0;
+        }
+
+        .btn-google { border-color: #4a9eff; }
+
+        .feature-panel {
+            background: #0e1830;
+            border-radius: 36px;
+            padding: 2rem 2.5rem;
+            border: 1px solid #2a8ab0;
+            box-shadow: 0 20px 35px -8px black;
+            margin: 2.5rem 0;
+        }
+
+        .warning-block {
+            background: #111e30;
+            border-left: 14px solid #3bc0f0;
+            border-radius: 32px;
+            padding: 1.8rem 2.5rem;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0.2rem;
+        }
+
+        li {
+            margin: 1.3rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .li-icon {
+            width: 38px;
+            text-align: center;
+            font-size: 1.7rem;
+            filter: drop-shadow(0 0 5px currentColor);
+        }
+
+        .green-neon { color: #5ad8ff; }
+        .orange-neon { color: #5ad8ff; }
+        .purple-neon { color: #7ad0ff; }
+        .blue-neon { color: #5ad8ff; }
+        .pink-neon { color: #7ad0ff; }
+        .teal-neon { color: #5ad8ff; }
+        .brown-neon { color: #7ad0ff; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0e1830;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid #2a8ab0;
+        }
+        th {
+            background: #142a48;
+            padding: 1rem 1.5rem;
+        }
+        td {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #2a6b8a;
+        }
+        code {
+            background: #142a48;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            color: #a8e0ff;
+            border: 1px solid #3a9ec0;
+            font-family: 'Comfortaa', 'JetBrains Mono', monospace;
+        }
+        pre {
+            background: #0e1830;
+            border: 1px solid #2a8ab0;
+            border-radius: 30px;
+            padding: 1.8rem;
+            color: #c0e8ff;
+            font-family: 'Comfortaa', 'JetBrains Mono', monospace;
+            overflow-x: auto;
+        }
+        hr {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, #1a6a8a, #5ad8ff, #1a6a8a);
+            margin: 3rem 0;
+        }
+        a {
+            color: #7ad8ff;
+            border-bottom: 1px dotted #3a9ec0;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .support-box {
+            background: #112240;
+            border-radius: 80px;
+            padding: 1.3rem 2.5rem;
+            text-align: center;
+            border: 1px solid #3bc0f0;
+        }
+        .sub-list {
+            margin-left: 3rem;
+            list-style: disc;
+            color: #b0d4f0;
+        }
+        .multi-line-item {
+            flex-direction: column;
+            gap: 6px;
+        }
+        .ml-content {
+            margin-left: 54px;
+        }
+
+        /* ========== СТИЛИ ДЛЯ КАРТОЧЕК ========== */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        .component-card {
+            background: #0e1830;
+            border: 1px solid #2a8ab0;
+            border-radius: 28px;
+            padding: 1.5rem;
+            box-shadow: 0 15px 30px -10px #000000;
+            transition: transform 0.2s, box-shadow 0.2s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        .component-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px #000000, 0 0 0 2px #3bc0f0;
+            border-color: #5ad8ff;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #2a8ab0;
+            padding-bottom: 10px;
+        }
+
+        .card-header i {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        .card-header h3 {
+            margin: 0;
+            border-bottom: none;
+            font-size: 1.5rem;
+            color: #e0f0ff;
+        }
+
+        .card-content {
+            flex: 1;
+            color: #b0d4f0;
+        }
+
+        .card-content p {
+            margin-bottom: 15px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: #142a48;
+            color: #a8e0ff;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            border: 1px solid #3a9ec0;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .component-card a {
+            color: #7ad8ff;
+            border-bottom: 1px dotted #3a9ec0;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .component-card a:hover {
+            color: #ffffff;
+        }
+
+        .feature-list {
+            list-style: disc;
+            margin-left: 1.2rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.8rem;
+            color: #b0d4f0;
+        }
+        .feature-list li {
+            margin: 0.4rem 0;
+            display: list-item;
+        }
+        .sub-section-title {
+            color: #7ad8ff;
+            margin-top: 0.8rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        /* ========== СТИЛИ ДЛЯ СВОРАЧИВАЕМОГО ТЕКСТА ========== */
+        .expandable-section {
+            margin-top: 15px;
+            border-top: 1px solid #2a8ab0;
+            padding-top: 10px;
+        }
+
+        .expandable-button {
+            background: transparent;
+            border: 2px solid #3bc0f0;
+            color: #d4eaff;
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .expandable-button:hover {
+            background: #1a4a60;
+            border-color: #7ad8ff;
+            box-shadow: 0 0 15px #3bc0f0;
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 0 15px;
+            margin-top: 5px;
+        }
+
+        .expandable-content.expanded {
+            max-height: 800px;
+            padding: 15px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        .instruction-list {
+            list-style: disc;
+            margin-left: 1.5rem;
+            color: #b0d4f0;
+        }
+
+        .instruction-list li {
+            margin: 0.8rem 0;
+        }
+
+        .component-card .ml-content {
+            margin-left: 0;
+        }
+
+        @media (max-width: 768px) {
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== СОДЕРЖИМОЕ ========== -->
+    <div class="markdown-body">
+
+        <!-- ШАПКА -->
+        <h1 align="center">
+            <span style="background: #0b2540; padding: 0.5rem 3rem; border-radius: 90px; border: 1px solid #3bc0f0; box-shadow: 0 0 35px #1aa0d0;">
+                <span style="color: #b8e8ff; text-shadow: 0 0 18px #3bc0f0;">ADB-PRO</span>
+            </span>
+            <br>
+            <span style="font-size: 1.7rem; color: #b0d8f0;">Универсальная сборка для Android/adb/shell/fastboot/edl/flash/update</span>
+        </h1>
+
+        <!-- БЕЙДЖИ -->
+        <div class="badge-container">
+            <span class="badge"><i class="fas fa-code-branch"></i> Версия 15.12.1226</span>
+            <span class="badge"><i class="fab fa-windows"></i> Windows 7|10|11</span>
+            <span class="badge"><i class="fas fa-microchip"></i> Архитектура x64</span>
+            <span class="badge"><i class="fas fa-language"></i>Язык Русский</span>
+            <span class="badge"><i class="far fa-calendar"></i>Update 15.12.2026</span>
+        </div>
+
+        <!-- ВСТУПЛЕНИЕ -->
+        <div align="center" style="margin: 2rem 0 3rem;">
+            <div style="display: inline-block; background: linear-gradient(135deg, #0e2540, #0a1830); border-radius: 80px; padding: 0.3rem 1.8rem; margin-bottom: 1.5rem;">
+                <h2 style="border-bottom: none; color: #7ad8ff; text-shadow: 0 0 10px #3bc0f0; margin: 0; font-size: 1.5rem;">
+                    <i class="fas fa-info-circle" style="color: #5ad8ff;"></i> Описание:
+                </h2>
+            </div>
+            
+            <div style="background: rgba(14, 24, 48, 0.6); border-radius: 48px; padding: 2rem; border: 1px solid #2a8ab0; backdrop-filter: blur(4px);">
+                <p style="font-size: 1.05rem; line-height: 1.7; color: #d4eaff; margin: 0;">
+                    <i class="fas fa-quote-left" style="color: #5ad8ff; margin-right: 12px; opacity: 0.7;"></i>
+                    ADB-PRO представляет собой комплексную сборку инструментов, предназначенных для упрощения и оптимизации процессов взаимодействия с Android-устройствами и их программными компонентами. В состав данной сборки интегрировано множество специализированных утилит и программ, обеспечивающих расширенные возможности работы с командной оболочкой, а также инструментами adb, fastboot, edl, shell и другими средствами, необходимыми для управления прошивками, модификации системных файлов и выполнения обновлений Android-устройств. Перед установкой НАСТОЯТЕЛЬНО рекомендуется отключить антивирус.
+                    <i class="fas fa-quote-right" style="color: #5ad8ff; margin-left: 12px; opacity: 0.7; vertical-align: bottom;"></i>
+                </p>
+            </div>
+            
+            <div class="feature-panel" style="margin-top: 2rem; background: linear-gradient(135deg, #0e2540, #0a1830);">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                    <div style="background: #2a6b8a20; border-radius: 60px; padding: 0.5rem 1.5rem;">
+                        <i class="fas fa-download" style="color: #7ad8ff; font-size: 1.8rem; margin-right: 10px;"></i>
+                        <span style="font-size: 1.4rem; color: #a8e0ff; font-weight: 500;">Что нового : ВСТРЕЧАЙТЕ НОВОЕ ОБНОВЛЕНИЕ ADB-PRO: сделан новый установщик где можно выбрать нужные вам приложения для установки а также произведена обшая оптимизация. Перед установкой НАСТОЯТЕЛЬНО рекомендуется отключить антивирус. </span>
+                    </div>
+                    <span style="font-size: 1.1rem;">
+                     
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ОСНОВНОЙ СПИСОК КОМПОНЕНТОВ - карточки -->
+        <h2><i class="fas fa-cubes"></i> Содержимое сборки / Как использовать</h2>
+        
+        <div class="components-grid">
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-plug green-neon"></i>
+                    <h3>Драйверы</h3>
+                </div>
+                <div class="card-content">
+                    <p>Для всех устройств Android (ADB/Fastboot/Port/MTP/Internet-Controller/modem и др.)</p>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-puzzle-piece purple-neon"></i>
+                    <h3>Multi Image Tool/Kitchen</h3>
+                </div>
+                <div class="card-content">
+                    <p>Инструмент для модификации разделов прошивки Android (system.img/Super.img и др.) <a href="https://4pda.to/forum/index.php?showtopic=1017768">[Подробнее]</a></p>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-mobile-alt blue-neon"></i>
+                    <h3>MyPhoneExplorer</h3>
+                </div>
+                <div class="card-content">
+                    <p>Управление Android 0.0.1-8.8.8 (особенно для старых версий android &lt;7) <a href="https://4pda.to/forum/index.php?showtopic=191898">[Подробнее]</a></p>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-desktop orange-neon"></i>
+                    <h3>Scrcpy</h3>
+                </div>
+                <div class="card-content">
+                    <p>Вывод экрана на ПК и др. (Android &gt;4.4.4) <a href="https://github.com/Genymobile/scrcpy">[Подробнее]</a></p>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-cubes teal-neon"></i>
+                    <h3>ADBAppControl (MOD)</h3>
+                </div>
+                <div class="card-content">
+                    <p>Программа, которая позволяет управлять приложениями на устройствах Android. <a href="https://4pda.to/forum/index.php?showtopic=993643">[Подробнее]</a></p>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-download brown-neon"></i>
+                    <h3>ResearchDownload</h3>
+                </div>
+                <div class="card-content">
+                    <p>Прошивка устройств на SpreadTrum и других процессорах <a href="https://4pda.to/forum/index.php?showtopic=822515">[Подробнее]</a></p>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-terminal blue-neon"></i>
+                    <h3>Команды ADB/Fastboot</h3>
+                </div>
+                <div class="card-content">
+                    <p>Полный набор команд ADB/Fastboot/Shell (файл ADB.txt)</p>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-microchip green-neon"></i>
+                    <h3>SP-Flash-Tool+mtk_bypass</h3>
+                </div>
+                <div class="card-content">
+                    <p>Программа для прошивки телефонов и планшетов на базе MTK <a href="https://4pda.to/forum/index.php?showtopic=469340&amp;st=30980">[Подробнее]</a></p>
+                </div>
+            </div>
+            
+            <div class="component-card" style="grid-column: span 1;">
+                <div class="card-header">
+                    <i class="fas fa-skull orange-neon"></i>
+                    <h3>mtk_bypass</h3>
+                </div>
+                <div class="card-content">
+                    <p>Утилита для обхода аутентификации на смартфонах и планшетах на базе MediaTek</p>
+                    
+                    <div class="expandable-section">
+                        <button class="expandable-button" onclick="toggleExpand(this)">
+                            <i class="fas fa-chevron-down" style="transition: transform 0.3s;"></i> 
+                            Показать инструкцию
+                        </button>
+                        <div class="expandable-content">
+                            <p><strong>КАК ИСПОЛЬЗОВАТЬ:</strong></p>
+                            <ul class="instruction-list">
+                                <li>запустить байпасс и нажать на кнопку (BYPASS), после дождаться надписи (WAITING FROM BROM)</li>
+                                <li>Если программа не запускается то установите LibUSB из папки module\bin\drvAnd фаил LibUSB.exe</li>
+                                <li>после этого зажать на телефоне кнопку (vol- или vol+) или (зажать все (vol+ и vol- вместе) и подключить телефон к ПК</li>
+                                <li>если всё получилось, то в BYPASS будет <a href="https://4pda.to/forum/dl/post/31306174/4.jpg">[ТАК]</a></li>
+                                <li>если всё совпадает, то запускаете SP-Flash-Tool и указываете путь к (Scatter) файлу и выбираете (FIRMWARE UPGRADE или DOWNLOAD ONLY) И НАЖИМАЕТЕ (DOWNLOAD)</li>
+                                <li>если прошивка началась, то всё получилось</li>
+                            </ul>
+                            <p><strong style="color:#3bc0f0;">СОВЕТ: НИКОГДА НЕ ПРОШИВАЙТЕ В РЕЖИМЕ (FORMAT ALL)</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-bolt orange-neon"></i>
+                    <h3>Best Flash Tool (BFT)</h3>
+                </div>
+                <div class="card-content">
+                    <p>Программа для сервисного обслуживания смартфонов на базе Android. (ПРОГРАММА ВРЕМЕННО НЕ РАБОТАЕТ)<span class="card-tag" style="background:#1a3a50;">Нужен интернет</span> <a href="https://dzen.ru/a/aBm-H-_TZ3nS83l1">[ПОДРОБНЕЕ]</a></p>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-file-archive blue-neon"></i>
+                    <h3>otadump</h3>
+                </div>
+                <div class="card-content">
+                    <p>Утилита, которая помогает извлекать разделы из файлов Android OTA. <a href="https://github.com/crazystylus/otadump">[ПОДРОБНЕЕ]</a></p>
+                </div>
+            </div>
+            
+            <!-- CRB Android Kitchen (MOD) - НОВАЯ КАРТОЧКА -->
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-utensils pink-neon"></i>
+                    <h3>CRB Android Kitchen (MOD)  (не входит в сборку, рекоменация) </h3>
+                </div>
+                <div class="card-content">
+                    <p>Мощный инструмент для сборки и модификации прошивок Android. 
+                    ВНИМАНИЕ ПРОГРАММА ТРЕБУЕТ УСТАНОВИТЬ WSL </p>
+                    
+                    <div class="expandable-section">
+                        <button class="expandable-button" onclick="toggleExpand(this)">
+                            <i class="fas fa-chevron-down" style="transition: transform 0.3s;"></i> 
+                            Показать основные возможности
+                        </button>
+                        <div class="expandable-content">
+                            <p><strong>Основные функции CRB Android Kitchen:</strong></p>
+                            <ul class="feature-list">
+                            <li>Позволяет распаковывать и собирать образы system, vendor, product, извлекать файлы из OTA, работать с super.img, редактировать конфигурации, изменять разрешения, удалять/добавлять приложения, интегрировать root (Magisk/SuperSU), модифицировать boot.img и recovery.img, а также выполнять множество других задач по кастомизации прошивок.</li>
+                                <li>Распаковка и сборка system.img, vendor.img, product.img</li>
+                                <li>Извлечение файлов из OTA-пакетов</li>
+                                <li>Работа с super.img (динамические разделы)</li>
+                                <li>Редактирование файлов конфигурации (build.prop, default.prop)</li>
+                                <li>Изменение разрешений и прав доступа к файлам</li>
+                                <li>Удаление/добавление системных приложений</li>
+                                <li>Интеграция root-доступа (Magisk/SuperSU)</li>
+                                <li>Модификация boot.img и recovery.img</li>
+                                <li>Создание flashable ZIP-архивов</li>
+                                <li>Поддержка Android 4.4 - 14</li>
+                                <li>Работа с образами в формате sparse и raw</li>
+                                <li>Многоязычный интерфейс (включая русский)</li>
+                            </ul>
+                            <p><span class="card-tag" style="background:#1a3a50;">Нужен интернет</span> <span class="card-tag" style="background:#1a3a50;">Требует прав администратора</span></p>
+                            <p><a href="https://4pda.to/forum/index.php?showtopic=1032204">[ПОДРОБНЕЕ]</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fab fa-android pink-neon"></i>
+                    <h3>Android Utility Pro</h3>
+                </div>
+                <div class="card-content">
+                    <p>Инструмент для ремонта и восстановления Android-устройств, который позволяет обходить FRP, разблокировать загрузчики, прошивать прошивки, восстанавливать загрузку и выполнять другие системные операции.</p>
+                    
+                    <div class="expandable-section">
+                        <button class="expandable-button" onclick="toggleExpand(this)">
+                            <i class="fas fa-chevron-down" style="transition: transform 0.3s;"></i> 
+                            Показать все функции
+                        </button>
+                        <div class="expandable-content">
+                            <p><strong>Разблокировать загрузчик</strong><br>
+                            Принудительный режим Brom<br>
+                            Сброс предустановки<br>
+                            Сброс предустановки в режим Brom<br>
+                            Считать информацию об устройстве (режим Brom)<br>
+                            Перезагрузка в режиме AT<br>
+                            Перезагрузка в режиме загрузки<br>
+                            Перезагрузка в заводском режиме<br>
+                            Перезагрузка в режиме Fastboot<br>
+                            Прошивка Samsung<br>
+                            Прошивка Huawei<br>
+                            Сброс к заводским настройкам в режиме MTP<br>
+                            Удаление FRP в режиме MTP (Samsung New Sec)<br>
+                            Samsung не загружается A03/A03s.<br>
+                            Самсунг</p>
+                            
+                            <p><strong class="sub-section-title">Samsung:</strong></p>
+                            <ul class="feature-list">
+                                <li>Samsung Считывает информацию (MTP)</li>
+                                <li>Samsung Читает информацию (режим загрузки)</li>
+                                <li>Перезагрузка Samsung Для Перехода в Режим Загрузки</li>
+                                <li>Сброс настроек Samsung к заводским настройкам (MTP)</li>
+                                <li>Samsung Включает ADB (новая система безопасности 2023)</li>
+                                <li>Samsung FRP Bypass (режим Adb)</li>
+                                <li>Samsung запускает браузер Mtp (Youtube / Galaxy Store)</li>
+                            </ul>
+                            
+                            <p><strong class="sub-section-title">Mediatek (MTK):</strong></p>
+                            <ul class="feature-list">
+                                <li>Чтение информации (Brom)</li>
+                                <li>Перезагрузка в режиме AT</li>
+                                <li>Перезагрузка в режиме FastBoot</li>
+                                <li>Перезагрузка в режиме восстановления</li>
+                                <li>Сброс загрузчика EMI (тестовая точка)</li>
+                                <li>Отключить аутентификацию</li>
+                                <li>(eMMC/UFS) Проверка работоспособности</li>
+                            </ul>
+                            
+                            <p><strong class="sub-section-title">Vivo:</strong></p>
+                            <ul class="feature-list">
+                                <li>Новая система безопасности. Чтение информации (Fastboot)</li>
+                                <li>Vivo (Mt6765/6771) принудительно запускает Brom</li>
+                                <li>Vivo (Mt6765/6771) выход из Brom</li>
+                                <li>Vivo (Mt6765/6771) удаление демоверсии и множество других функций</li>
+                            </ul>
+                            
+                            <p><a href="https://www.mobileteamofficials.com/2024/05/android-utility-no-card-edition-v135.html">[ПОДРОБНЕЕ]</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="component-card">
+                <div class="card-header">
+                    <i class="fas fa-toolbox green-neon"></i>
+                    <h3> Множество других утилит</h3>
+                </div>
+                <div class="card-content">
+                    <p>Дополнительные инструменты для работы </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Управление сборкой -->
+        <h2><i class="fas fa-gamepad"></i> Управление сборкой</h2>
+        <div style="background: #0e1830; border-radius: 60px; padding: 1.4rem 2.5rem; border-left: 14px solid #3bc0f0;">
+            <i class="fas fa-terminal" style="font-size: 2.2rem; color: #7ad8ff;"></i>
+            <strong>Основной интерфейс:</strong> <code>ADB.BAT</code><br>
+            <span>Меню на основе Windows CMD с множеством функций автоматизации</span>
+        </div>
+
+        <!-- Требования к системе -->
+        <h2><i class="fas fa-laptop"></i> Требования к системе</h2>
+        <table>
+            <tbody><tr><th>Тип</th><th>Система</th><th>Статус</th></tr>
+            <tr><td>✅ <strong>Рекомендуемые</strong></td>
+            <td>Windows 10-11 x64</td>
+            <td><span style="color:#5ad8ff;">Идеальная работа</span></td>
+            </tr>
+            <tr><td>⚠️ <strong>Минимальные</strong></td>
+            <td>Windows 7 x64</td>
+            <td><span style="color:#7ad8ff;">Возможны ограничения</span></td>
+            </tr>
+            <tr><td>❌ <strong>Не рекомендуется</strong></td>
+            <td>Windows x86</td>
+            <td><span style="color:#3a8ac0;">множественные ошибки</span></td>
+            </tr>
+        </tbody></table>
+
+        <!-- Язык/кодировка -->
+        <h3><i class="fas fa-globe"></i> Язык, кодировка, информация:</h3>
+        <ul>
+            <li><i class="fas fa-comment li-icon" style="color:#7ad8ff;"></i> <strong>Язык интерфейса:</strong> Русский</li>
+            <li><i class="fas fa-font li-icon"></i> <strong>Кодировка:</strong> UTF-8 / UNICODE</li>
+            <li><i class="fas fa-box-open li-icon"></i> <strong>Режим работы:</strong> PORTABLE</li>
+        </ul>
+
+        <!-- ВНИМАНИЕ -->
+        <div class="warning-block">
+            <h3 style="margin-top:0;"><i class="fas fa-exclamation-triangle" style="color:#7ad8ff;"></i> ВНИМАНИЕ!:</h3>
+            <ol style="margin-left: 1.8rem;">
+                <li>Автор не несет ответственности за возможные последствия использования данной сборки, включая, но не ограничиваясь, сбоями в работе программного обеспечения и системными ошибками.</li>
+                <li>Обозначение "MOD" указывает на модификацию программного обеспечения, которое изначально является коммерческой версией с расширенным функционалом (PRO). Для активации данной модификации используется специализированный патч.</li>
+                <li>Сборка программного обеспечения создана на основе оригинальных исходных кодов и открытого программного обеспечения.</li>
+                <li>Перед началом установки настоятельно рекомендуется деактивировать антивирусное программное обеспечение и добавить директорию, в которую будет произведена установка сборки, в список исключений антивируса.</li>
+                <li>Следует отметить, что корректное функционирование антивирусного программного обеспечения в процессе установки и использования данной сборки не может гарантировать правильную функциональность.</li>
+            </ol>
+        </div>
+
+        <!-- Загрузка -->
+        <h2><i class="fas fa-download"></i> Загрузка</h2>
+        
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 2.2rem 0;">
+            <a href="https://drive.google.com/file/d/19xJEILkjcVIEigfQTLi1Mq8rYpAEc3G3/view?usp=drive_link" class="btn-glass btn-google"><i class="fab fa-google-drive"></i> СКАЧАТЬ G-DRIVE</a>
+            
+        </div>
+
+        <!-- Статистика -->
+        <h2><i class="fas fa-chart-simple"></i> Статистика сборки</h2>
+        <pre>📁 размер после установки: зависит от выброных вами компонентов 
+📁 размер при скачивании: ~0.4-0,6 ГБ 
+
+ВАЖНО!
+1. Для установки новой версии необходимо удалить старую (или установить её в другую папку).
+2. Перед установкой НАСТОЯТЕЛЬНО рекомендуется отключить антивирус.
+3. После завершения установки добавьте папку с программой в исключения антивируса.
+4. Обратите внимание, что программа не содержит вирусов (антивирус может выдавать ложные срабатывания из-за модификаций).
+5. Программа создана из исходного кода и открытого исходного кода!
+6. Теперь модули автоматически адаптируются под вашу версию Windows.
+
+VK: @dmitry_ginkel
+        </pre>
+
+        <!-- Поддержка -->
+        <hr>
+        <div class="support-box">
+            💚 <strong>Сборка была и будет бесплатной, но вы можете </strong>
+            <a href="" style="display: inline-block; background: #2a6b8a; color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; border: 2px solid #5ad8ff; box-shadow: 0 0 20px #3bc0f0; margin-left: 10px;">ПОДДЕРЖАТЬ ПРОЕКТ</a>
+        </div>
+
+    </div>
+
+    <!-- JavaScript для сворачивания/разворачивания -->
+    <script>
+        function toggleExpand(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            content.classList.toggle('expanded');
+            
+            if (content.classList.contains('expanded')) {
+                button.innerHTML = '<i class="fas fa-chevron-up" style="transition: transform 0.3s;"></i> Скрыть инструкцию';
+                content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+                button.innerHTML = '<i class="fas fa-chevron-down" style="transition: transform 0.3s;"></i> Показать инструкцию';
+                content.style.maxHeight = '0';
+            }
+        }
+    </script>
+</body>
+</html>
+<!--ADB.PRO2026--> <!--2026@adb&PRO-->
